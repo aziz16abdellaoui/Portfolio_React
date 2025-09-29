@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FiArrowDown, FiGithub, FiLinkedin, FiMail, FiDownload } from 'react-icons/fi';
 import { HiCode } from 'react-icons/hi';
 import { summary } from '../constants';
+import profileImage from '../assets/1751722052130.png';
 import About from './About';
 import Projects from './Projects';
 import Experience from './Experience';
@@ -46,9 +47,35 @@ const Home = memo(() => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="inline-flex items-center justify-center w-24 h-24 mb-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full shadow-2xl"
+              className="relative mb-8 group"
             >
-              <HiCode className="text-4xl text-white" />
+              <div className="relative w-36 h-36 mx-auto">
+                {/* Animated Border Ring */}
+                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 via-purple-600 to-cyan-500 animate-spin-slow p-1">
+                  <div className="w-full h-full bg-gray-900 rounded-full"></div>
+                </div>
+                
+                {/* Profile Image */}
+                <div className="absolute inset-2 rounded-full overflow-hidden shadow-2xl">
+                  <img 
+                    src={profileImage}
+                    alt="Mohamed Aziz Abdellaoui - Cybersecurity Professional & Full Stack Developer"
+                    className="w-full h-full object-cover object-center filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
+                  />
+                </div>
+                
+                {/* Professional Badge */}
+                <motion.div 
+                  className="absolute -bottom-1 -right-1 w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center border-4 border-gray-900 shadow-lg"
+                  animate={{ rotate: [0, 10, -10, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                >
+                  <HiCode className="text-white text-xl" />
+                </motion.div>
+                
+                {/* Glow Effect */}
+                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-600/20 blur-xl group-hover:blur-2xl transition-all duration-700"></div>
+              </div>
             </motion.div>
             
             <motion.h1 

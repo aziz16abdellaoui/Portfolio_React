@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FiCode, FiShield, FiServer, FiDatabase, FiTool, FiGithub, FiLinkedin } from 'react-icons/fi';
 import { HiLightningBolt } from 'react-icons/hi';
 import { summary, skills } from '../constants';
+import profileImage from '../assets/1751722052130.png';
 
 const About = () => {
   const skillCategories = [
@@ -78,6 +79,26 @@ const About = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
+            {/* Professional Photo Section */}
+            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 text-center group">
+              <div className="relative w-40 h-40 mx-auto mb-6">
+                {/* Animated gradient border */}
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500 via-purple-600 to-blue-500 animate-pulse p-1">
+                  <div className="w-full h-full bg-gray-800 rounded-2xl"></div>
+                </div>
+                {/* Profile image */}
+                <div className="absolute inset-2 rounded-xl overflow-hidden shadow-xl">
+                  <img 
+                    src={profileImage}
+                    alt="Mohamed Aziz Abdellaoui - Cybersecurity Professional"
+                    className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+                  />
+                </div>
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-2">{summary.title}</h3>
+              <p className="text-blue-400 font-semibold">Based in {summary.location}</p>
+            </div>
+
             <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
               <div className="flex items-center mb-6">
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mr-4">
