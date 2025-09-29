@@ -67,6 +67,23 @@ export const education = [
 // Enhanced Experience with more details
 export const experiences = [
     {
+        company: 'Defensy Lab',
+        role: 'Red Team Intern',
+        duration: 'Sep 2025 - Present',
+        type: 'Cybersecurity Internship',
+        logo: sndpImage, // We'll update this with actual logo later
+        points: [
+            'Conducted penetration testing and vulnerability assessments on web applications and networks',
+            'Performed red team exercises to simulate real-world cyberattacks and identify security weaknesses',
+            'Developed custom exploit payloads and attack scenarios using various security tools',
+            'Collaborated with blue team to improve defensive security measures and incident response',
+            'Documented security findings and provided detailed remediation recommendations',
+            'Gained hands-on experience with tools like Metasploit, Burp Suite, Nmap, and Kali Linux'
+        ],
+        skills: ['Penetration Testing', 'Vulnerability Assessment', 'Ethical Hacking', 'Security Tools', 'Network Security', 'Web Application Security'],
+        url: 'https://defensylab.com/', // Update with actual URL if different
+    },
+    {
         company: 'North American Tunisian Engineers Group (NATEG)',
         role: 'Vice-President',
         duration: 'Jan 2023 - Jan 2024',
@@ -123,7 +140,7 @@ export const projects = [
     description: 'A responsive, performance-optimized portfolio website built with modern React. Features lazy loading, error boundaries, SEO optimization, and smooth animations. Deployed on Heroku with CI/CD integration.',
     image: portfolioImage,
     git: 'https://github.com/aziz16abdellaoui/portfolio',
-    live: 'https://your-app-name.herokuapp.com', // Update when deployed
+    live: 'https://mohamedazizabdellaoui.dev/', // Will be live after DNS setup
     technologies: ['React 18', 'TailwindCSS', 'Framer Motion', 'Three.js', 'Heroku'],
     features: [
       'Responsive design with mobile-first approach',

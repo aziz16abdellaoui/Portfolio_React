@@ -1,70 +1,199 @@
-import React, { useState, useEffect, useRef, memo } from 'react';
-import { name } from '../constants';
-import Footer from './Footer';
+import React, { useState, useEffect, memo } from 'react';
+import { motion } from 'framer-motion';
+import { FiArrowDown, FiGithub, FiLinkedin, FiMail, FiDownload } from 'react-icons/fi';
+import { HiCode } from 'react-icons/hi';
+import { summary } from '../constants';
+import About from './About';
+import Projects from './Projects';
+import Experience from './Experience';
+import Contact from './Contact';
 
 const Home = memo(() => {
-  const ref = useRef(0);
-  const intervalRef = useRef(null);
-  const [text, setText] = useState('');
+  const [currentRole, setCurrentRole] = useState(0);
+  const roles = ['Full Stack Developer', 'Cybersecurity Specialist', 'Backend Engineer', 'Problem Solver'];
 
   useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      if (ref.current < name.length) {
-        ref.current++;
-        setText((prevText) => prevText + name[ref.current - 1]);
-      } else {
-        clearInterval(intervalRef.current);
-      }
-    }, 500);
-    
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
+    const roleInterval = setInterval(() => {
+      setCurrentRole((prev) => (prev + 1) % roles.length);
+    }, 3000);
+
+    return () => clearInterval(roleInterval);
   }, []);
 
+  const scrollToSection = (sectionId) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <div className='area relative z-0 bg-black w-screen h-screen'>
-      <ul className="circles">
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-      </ul>
-      <div className='hero relative h-[calc(100vh)] flex justify-center items-center text-white' id='hero'>
-        <div className='pt-4 h-36 backdrop-blur-sm rounded-3xl'>
-          <h1 className='text-6xl sm:text-7xl font-extrabold mt-2'>
-            Hi, I'm&nbsp;<span className='text-yellow-200 font-extrabold'>{text}</span>
-          </h1>
-          <p className='mt-3 text-xl'>I love to learn and build scalable and optimized backend systems.</p>
-          <div className='mt-5'>
-            <a
-              href="https://www.linkedin.com/in/abdellaoui-mouhamed-aziz/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 underline mr-4"
+    <div className="bg-gradient-to-br from-gray-900 via-black to-gray-800 min-h-screen">
+      {/* Hero Section */}
+      <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Animated Background */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+          <div className="absolute top-3/4 left-1/2 w-64 h-64 bg-cyan-600/10 rounded-full blur-3xl animate-pulse delay-2000"></div>
+        </div>
+
+        <div className="relative z-10 text-center px-6 max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="mb-8"
+          >
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+              className="inline-flex items-center justify-center w-24 h-24 mb-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full shadow-2xl"
             >
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/aziz16abdellaoui"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 underline"
+              <HiCode className="text-4xl text-white" />
+            </motion.div>
+            
+            <motion.h1 
+              className="text-5xl md:text-7xl font-bold text-white mb-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
             >
-              GitHub
-            </a>
-          </div>
+              Hi, I'm <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">Mohamed Aziz</span>
+            </motion.h1>
+            
+            <motion.div
+              className="text-2xl md:text-4xl font-semibold text-gray-300 mb-8 h-16"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+            >
+              <motion.span
+                key={currentRole}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5 }}
+                className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
+              >
+                {roles[currentRole]}
+              </motion.span>
+            </motion.div>
+
+            <motion.p 
+              className="text-lg md:text-xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+            >
+              Passionate about building secure, scalable applications and exploring the depths of cybersecurity. 
+              I create digital experiences that matter and protect what's important.
+            </motion.p>
+
+            <motion.div
+              className="flex flex-wrap justify-center gap-6 mb-12"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1 }}
+            >
+              <motion.a
+                href="#about"
+                onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}
+                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center gap-2"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                About Me
+              </motion.a>
+              
+              <motion.a
+                href="#projects"
+                onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }}
+                className="px-8 py-4 border-2 border-blue-500 text-blue-400 rounded-full font-semibold hover:bg-blue-500 hover:text-white transition-all duration-300 flex items-center gap-2"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                View Projects
+              </motion.a>
+
+              <motion.a
+                href="https://drive.google.com/drive/folders/1Zuf9KL8W81RaGTqZ0VD_rljxtZYh9VlZ?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-4 border-2 border-gray-500 text-gray-400 rounded-full font-semibold hover:bg-gray-500 hover:text-white transition-all duration-300 flex items-center gap-2"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <FiDownload /> Resume
+              </motion.a>
+            </motion.div>
+
+            <motion.div
+              className="flex justify-center gap-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.2 }}
+            >
+              <motion.a
+                href={summary.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-full text-gray-400 hover:text-white hover:border-blue-500 transition-all duration-300"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+              >
+                <FiGithub className="text-2xl" />
+              </motion.a>
+              
+              <motion.a
+                href={summary.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-full text-gray-400 hover:text-white hover:border-blue-500 transition-all duration-300"
+                whileHover={{ scale: 1.1, rotate: -5 }}
+              >
+                <FiLinkedin className="text-2xl" />
+              </motion.a>
+              
+              <motion.a
+                href={`mailto:${summary.email}`}
+                className="p-4 bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-full text-gray-400 hover:text-white hover:border-blue-500 transition-all duration-300"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+              >
+                <FiMail className="text-2xl" />
+              </motion.a>
+            </motion.div>
+          </motion.div>
+
+          {/* Scroll Indicator */}
+          <motion.div
+            className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+            animate={{ y: [0, 10, 0] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+          >
+            <button
+              onClick={() => scrollToSection('about')}
+              className="p-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white hover:bg-white/20 transition-all duration-300"
+            >
+              <FiArrowDown className="text-xl" />
+            </button>
+          </motion.div>
         </div>
       </div>
-      <Footer/>
+
+      {/* Sections */}
+      <div id="about">
+        <About />
+      </div>
+      
+      <div id="projects">
+        <Projects />
+      </div>
+      
+      <div id="experience">
+        <Experience />
+      </div>
+      
+      <div id="contact">
+        <Contact />
+      </div>
     </div>
   );
 });

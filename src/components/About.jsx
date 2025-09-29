@@ -1,69 +1,247 @@
 import React from 'react';
-import { services, summary, skills, education, achievements } from '../constants';
-import Footer from './Footer';
-import ServiceCard from './ServiceCard';
-import ButtonLink from './ButtonLink';
+import { motion } from 'framer-motion';
+import { FiCode, FiShield, FiServer, FiDatabase, FiTool, FiGithub, FiLinkedin } from 'react-icons/fi';
+import { HiLightningBolt } from 'react-icons/hi';
+import { summary, skills } from '../constants';
 
 const About = () => {
+  const skillCategories = [
+    {
+      title: 'Frontend Development',
+      icon: <FiCode className="text-2xl" />,
+      skills: skills.frontend,
+      color: 'from-blue-500 to-cyan-500'
+    },
+    {
+      title: 'Backend Development',
+      icon: <FiServer className="text-2xl" />,
+      skills: skills.backend,
+      color: 'from-green-500 to-emerald-500'
+    },
+    {
+      title: 'Cybersecurity',
+      icon: <FiShield className="text-2xl" />,
+      skills: ['Penetration Testing', 'Vulnerability Assessment', 'Red Team Operations', 'Security Analysis'],
+      color: 'from-red-500 to-pink-500'
+    },
+    {
+      title: 'Databases & Tools',
+      icon: <FiDatabase className="text-2xl" />,
+      skills: [...skills.databases, ...skills.tools],
+      color: 'from-purple-500 to-indigo-500'
+    }
+  ];
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6
+      }
+    }
+  };
+
   return (
-    <div>
-      <div className='bg-black h-full w-full text-white sm:flex sm:justify-around about py-12 mt-8 overflow-x-hidden' id='about'>
-        <div className='flex flex-col justify-around'>
-          <div className='sm:px-16 px-2'>
-            <h2 className='text-4xl sm:text-5xl font-extrabold mt-2'>Introduction</h2>
-            <p className='mt-3 mb-6 text-[17px] max-w-3xl leading-[30px]'>
-              👨‍💻 Hi, I'm {summary.title} based in {summary.location}. {summary.description}
-              <br /><br />
-              I specialize in creating modern web applications with clean, maintainable code and exceptional user experiences. My passion lies in solving complex problems and building systems that scale.
-              <a className='text-green-300 hover:text-green-500 duration-300' href={summary.linkedin} target='_blank' rel='noopener noreferrer'> Connect on LinkedIn</a>
-            </p>
-            
-            {/* Skills Section */}
-            <div className='mb-8'>
-              <h3 className='text-2xl font-bold mb-4 text-yellow-200'>Technical Skills</h3>
-              <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
-                <div>
-                  <h4 className='text-lg font-semibold mb-2'>Frontend</h4>
-                  <p className='text-gray-300'>{skills.frontend.join(', ')}</p>
+    <div className="bg-gradient-to-br from-gray-900 via-black to-gray-800 py-20">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Header Section */}
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
+            About <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">Me</span>
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8"></div>
+        </motion.div>
+
+        {/* Main Content Grid */}
+        <div className="grid lg:grid-cols-2 gap-16 items-start mb-20">
+          {/* Left Column - About Text */}
+          <motion.div
+            className="space-y-8"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mr-4">
+                  <HiLightningBolt className="text-2xl text-white" />
                 </div>
-                <div>
-                  <h4 className='text-lg font-semibold mb-2'>Backend</h4>
-                  <p className='text-gray-300'>{skills.backend.join(', ')}</p>
-                </div>
-                <div>
-                  <h4 className='text-lg font-semibold mb-2'>Programming</h4>
-                  <p className='text-gray-300'>{skills.programming.join(', ')}</p>
-                </div>
-                <div>
-                  <h4 className='text-lg font-semibold mb-2'>Databases</h4>
-                  <p className='text-gray-300'>{skills.databases.join(', ')}</p>
-                </div>
+                <h3 className="text-2xl font-bold text-white">Who I Am</h3>
+              </div>
+              
+              <p className="text-gray-300 text-lg leading-relaxed mb-6">
+                I'm a passionate {summary.title} with a strong focus on cybersecurity and full-stack development. 
+                Currently working as a Red Team Intern at Defensy Lab, I combine my love for coding with security expertise 
+                to build robust, secure applications.
+              </p>
+              
+              <p className="text-gray-300 text-lg leading-relaxed mb-6">
+                {summary.description} My recent experience in red team operations has given me unique insights 
+                into security vulnerabilities and how to build more secure systems from the ground up.
+              </p>
+
+              <div className="flex gap-4">
+                <motion.a
+                  href={summary.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <FiLinkedin /> Connect
+                </motion.a>
+                
+                <motion.a
+                  href={summary.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <FiGithub /> GitHub
+                </motion.a>
               </div>
             </div>
 
-            <div className='flex gap-4'>
-              <ButtonLink
-                url='https://drive.google.com/drive/folders/1Zuf9KL8W81RaGTqZ0VD_rljxtZYh9VlZ?usp=sharing'
-                text='View Resume →'
-                padding='p-3'
-              />
-              <ButtonLink
-                url={summary.github}
-                text='GitHub Profile →'
-                padding='p-3'
-              />
+            {/* Stats */}
+            <motion.div
+              className="grid grid-cols-3 gap-6"
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+            >
+              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                <div className="text-3xl font-bold text-blue-400 mb-2">5+</div>
+                <div className="text-gray-400">Projects</div>
+              </motion.div>
+              
+              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                <div className="text-3xl font-bold text-green-400 mb-2">3+</div>
+                <div className="text-gray-400">Internships</div>
+              </motion.div>
+              
+              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
+                <div className="text-3xl font-bold text-purple-400 mb-2">10+</div>
+                <div className="text-gray-400">Technologies</div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* Right Column - Skills */}
+          <motion.div
+            className="space-y-6"
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            <div className="flex items-center mb-8">
+              <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
+                <FiTool className="text-2xl text-white" />
+              </div>
+              <h3 className="text-2xl font-bold text-white">Technical Skills</h3>
             </div>
-          </div>
-          <div className='mt-20 flex justify-center flex-wrap gap-7'>
-            {services.map((service) => (
-              <ServiceCard key={service.title} service={service} />
+
+            {skillCategories.map((category, index) => (
+              <motion.div
+                key={category.title}
+                className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-gray-600 transition-all duration-300"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="flex items-center mb-4">
+                  <div className={`w-10 h-10 bg-gradient-to-r ${category.color} rounded-lg flex items-center justify-center mr-3`}>
+                    {category.icon}
+                  </div>
+                  <h4 className="text-lg font-semibold text-white">{category.title}</h4>
+                </div>
+                
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill, skillIndex) => (
+                    <motion.span
+                      key={skill}
+                      className="px-3 py-1 bg-gray-700/50 text-gray-300 rounded-full text-sm border border-gray-600 hover:border-blue-500 hover:text-blue-400 transition-all duration-300"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.3, delay: 0.8 + index * 0.1 + skillIndex * 0.05 }}
+                      whileHover={{ scale: 1.05 }}
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
+
+        {/* Specializations */}
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1 }}
+        >
+          <h3 className="text-3xl font-bold text-white mb-12">Core Specializations</h3>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <motion.div
+              className="bg-gradient-to-br from-blue-900/50 to-blue-800/30 backdrop-blur-sm rounded-2xl p-8 border border-blue-500/30 hover:border-blue-400/50 transition-all duration-300"
+              whileHover={{ scale: 1.05, rotateY: 5 }}
+            >
+              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <FiCode className="text-3xl text-white" />
+              </div>
+              <h4 className="text-xl font-bold text-white mb-4">Full Stack Development</h4>
+              <p className="text-gray-300">Building modern, scalable web applications with cutting-edge technologies and best practices.</p>
+            </motion.div>
+
+            <motion.div
+              className="bg-gradient-to-br from-red-900/50 to-red-800/30 backdrop-blur-sm rounded-2xl p-8 border border-red-500/30 hover:border-red-400/50 transition-all duration-300"
+              whileHover={{ scale: 1.05, rotateY: -5 }}
+            >
+              <div className="w-16 h-16 bg-gradient-to-r from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <FiShield className="text-3xl text-white" />
+              </div>
+              <h4 className="text-xl font-bold text-white mb-4">Cybersecurity</h4>
+              <p className="text-gray-300">Red team operations, penetration testing, and vulnerability assessment to secure digital assets.</p>
+            </motion.div>
+
+            <motion.div
+              className="bg-gradient-to-br from-green-900/50 to-green-800/30 backdrop-blur-sm rounded-2xl p-8 border border-green-500/30 hover:border-green-400/50 transition-all duration-300"
+              whileHover={{ scale: 1.05, rotateY: 5 }}
+            >
+              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <FiServer className="text-3xl text-white" />
+              </div>
+              <h4 className="text-xl font-bold text-white mb-4">Backend Systems</h4>
+              <p className="text-gray-300">Designing and implementing robust, secure backend architectures that scale efficiently.</p>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
-      <Footer />
     </div>
-  )
-}
+  );
+};
 
 export default About;
