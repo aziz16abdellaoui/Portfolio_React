@@ -2,6 +2,7 @@
 
 import portfolioImage from './assets/portfolio.png';
 import appointmentManagerImage from './assets/appointment-manager.png';
+import f1CarRacingImage from './assets/f1-car-racing.png';
 import loginPageImage from './assets/login-page.png';
 import realTimeObjectDetectionImage from './assets/real-time-object-detection.png';
 import nategImage from './assets/nateg.png';
@@ -166,17 +167,17 @@ export const projects = [
     ]
   },
   {
-    title: 'AI-Powered Object Detection',
-    description: 'Real-time object detection system using OpenCV and SSD MobileNet. Capable of identifying and tracking multiple objects simultaneously with high accuracy and optimized performance.',
-    image: realTimeObjectDetectionImage,
-    git: 'https://github.com/aziz16abdellaoui/Real-Time-Object-Detection-with-OpenCV-and-SSD-MobileNet',
-    technologies: ['Python', 'OpenCV', 'TensorFlow', 'SSD MobileNet', 'NumPy'],
+    title: 'F1 Racing Game with AI',
+    description: 'An immersive Formula 1 racing game with AI-powered opponents. Features realistic physics, multiple racing tracks, and competitive gameplay mechanics with machine learning-based racing intelligence.',
+    image: f1CarRacingImage,
+    git: 'https://github.com/aziz16abdellaoui/F1-Car-Racing-By-Med-Aziz-Abdellaoui',
+    technologies: ['C#', 'Physics Engine', 'AI', 'Machine Learning', 'Game Development'],
     features: [
-      'Real-time object detection and classification',
-      'Multi-object tracking capabilities',
-      'Optimized for various hardware configurations',
-      'Customizable detection confidence thresholds',
-      'Export detection results and analytics'
+      'Realistic car physics and handling',
+      'Multiple F1 tracks and environments',
+      'AI-powered racing opponents',
+      'Performance optimization for smooth gameplay',
+      'Dynamic weather and time-of-day system'
     ]
   },
   {
@@ -194,17 +195,17 @@ export const projects = [
     ]
   },
   {
-    title: 'Cybersecurity Network Analyzer',
-    description: 'A network security analysis tool designed for penetration testing and vulnerability assessment. Features network scanning, port analysis, and security report generation for cybersecurity professionals.',
-    image: loginPageImage,
-    git: 'https://github.com/aziz16abdellaoui/network-security-analyzer',
-    technologies: ['Python', 'Nmap', 'Scapy', 'Flask', 'Network Security'],
+    title: 'AI-Powered Object Detection',
+    description: 'Real-time object detection system using OpenCV and SSD MobileNet. Capable of identifying and tracking multiple objects simultaneously with high accuracy and optimized performance.',
+    image: realTimeObjectDetectionImage,
+    git: 'https://github.com/aziz16abdellaoui/Real-Time-Object-Detection-with-OpenCV-and-SSD-MobileNet',
+    technologies: ['Python', 'OpenCV', 'TensorFlow', 'SSD MobileNet', 'NumPy'],
     features: [
-      'Network topology discovery and mapping',
-      'Port scanning and service enumeration',
-      'Vulnerability detection and assessment',
-      'Security report generation',
-      'Integration with penetration testing frameworks'
+      'Real-time object detection and classification',
+      'Multi-object tracking capabilities',
+      'Optimized for various hardware configurations',
+      'Customizable detection confidence thresholds',
+      'Export detection results and analytics'
     ]
   },
 ];
