@@ -170,13 +170,17 @@ const ProjectCard = ({ project, index }) => {
 
 const Projects = () => {
     const [filter, setFilter] = useState('all');
-    const categories = ['all', 'React', 'Python', 'Unity', 'AI/ML'];
+    const categories = ['all', 'React', 'Python', 'AI/ML', 'Cybersecurity'];
 
     const filteredProjects = filter === 'all' 
         ? projects 
         : projects.filter(project => 
             project.technologies.some(tech => 
-                tech.toLowerCase().includes(filter.toLowerCase())
+                tech.toLowerCase().includes(filter.toLowerCase()) ||
+                (filter === 'AI/ML' && (tech.toLowerCase().includes('tensorflow') || 
+                 tech.toLowerCase().includes('scikit') || tech.toLowerCase().includes('ml') ||
+                 tech.toLowerCase().includes('ai'))) ||
+                (filter === 'Cybersecurity' && tech.toLowerCase().includes('security'))
             )
         );
 
