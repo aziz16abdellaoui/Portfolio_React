@@ -171,7 +171,7 @@ export const projects = [
     description: 'An immersive Formula 1 racing game with AI-powered opponents. Features realistic physics, multiple racing tracks, and competitive gameplay mechanics with machine learning-based racing intelligence.',
     image: f1CarRacingImage,
     git: 'https://github.com/aziz16abdellaoui/F1-Car-Racing-By-Med-Aziz-Abdellaoui',
-    technologies: ['C#', 'Physics Engine', 'AI', 'Machine Learning', 'Game Development'],
+    technologies: ['Python', 'Physics Engine', 'AI', 'Machine Learning', 'Game Development'],
     features: [
       'Realistic car physics and handling',
       'Multiple F1 tracks and environments',
