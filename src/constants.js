@@ -2,7 +2,6 @@
 
 import portfolioImage from './assets/portfolio.png';
 import appointmentManagerImage from './assets/appointment-manager.png';
-import f1CarRacingImage from './assets/f1-car-racing.png';
 import loginPageImage from './assets/login-page.png';
 import realTimeObjectDetectionImage from './assets/real-time-object-detection.png';
 import nategImage from './assets/nateg.png';
@@ -45,7 +44,9 @@ export const skills = {
     databases: ['MongoDB', 'MySQL', 'PostgreSQL', 'SQLite'],
     tools: ['Git', 'Docker', 'Heroku', 'AWS', 'VS Code', 'Jupyter'],
     design: ['Figma', 'Adobe Photoshop', 'UI/UX Design'],
-    other: ['REST APIs', 'GraphQL', 'Machine Learning', 'OpenCV', 'Unity']
+    cybersecurity: ['Penetration Testing', 'Network Security', 'Ethical Hacking', 'Vulnerability Assessment'],
+    machinelearning: ['TensorFlow', 'Scikit-learn', 'OpenCV', 'NLP', 'Data Analysis', 'Pandas'],
+    other: ['REST APIs', 'GraphQL', 'Machine Learning', 'Cybersecurity', 'Data Science']
 };
 
 // Education
@@ -151,31 +152,31 @@ export const projects = [
     ]
   },
   {
-    title: 'Healthcare Appointment Manager',
-    description: 'A comprehensive appointment management system designed to streamline scheduling between doctors and patients. Features real-time availability, automated reminders, and patient history management.',
+    title: 'Aziz Personal Assistant AI',
+    description: 'An intelligent personal assistant powered by machine learning algorithms. Features natural language processing, task automation, and personalized recommendations for productivity enhancement.',
     image: appointmentManagerImage,
-    git: 'https://github.com/aziz16abdellaoui/Appointment-Manager',
-    technologies: ['Python', 'Django', 'SQLite', 'HTML/CSS', 'JavaScript'],
+    git: 'https://github.com/aziz16abdellaoui/aziz-ai-assistant',
+    technologies: ['Python', 'TensorFlow', 'NLP', 'Flask', 'OpenAI API'],
     features: [
-      'Patient registration and profile management',
-      'Doctor availability scheduling system',
-      'Automated appointment reminders',
-      'Medical history tracking',
-      'Admin dashboard for clinic management'
+      'Natural language understanding and processing',
+      'Task scheduling and reminder system',
+      'Personalized productivity recommendations',
+      'Voice recognition and text-to-speech',
+      'Machine learning-based habit tracking'
     ]
   },
   {
-    title: 'F1 Racing Game',
-    description: 'An immersive Formula 1 racing game developed with Unity. Features realistic physics, multiple racing tracks, and competitive gameplay mechanics with AI-powered opponents.',
-    image: f1CarRacingImage,
-    git: 'https://github.com/aziz16abdellaoui/F1-Car-Racing-By-Med-Aziz-Abdellaoui',
-    technologies: ['Unity', 'C#', 'Physics Engine', 'Game Design'],
+    title: 'Cybersecurity Threat Detection ML',
+    description: 'A machine learning system designed to detect and classify cybersecurity threats in network traffic. Uses advanced ML algorithms to identify malicious patterns and potential security breaches.',
+    image: realTimeObjectDetectionImage,
+    git: 'https://github.com/aziz16abdellaoui/cybersecurity-ml-detection',
+    technologies: ['Python', 'Scikit-learn', 'TensorFlow', 'Pandas', 'Network Analysis'],
     features: [
-      'Realistic car physics and handling',
-      'Multiple F1 tracks and environments',
-      'AI-powered racing opponents',
-      'Performance optimization for smooth gameplay',
-      'Dynamic weather and time-of-day system'
+      'Real-time network traffic analysis',
+      'Anomaly detection using unsupervised learning',
+      'Threat classification with high accuracy',
+      'Automated alert system for security incidents',
+      'Integration with security information systems'
     ]
   },
   {
@@ -193,17 +194,17 @@ export const projects = [
     ]
   },
   {
-    title: 'AI-Powered Object Detection',
-    description: 'Real-time object detection system using OpenCV and SSD MobileNet. Capable of identifying and tracking multiple objects simultaneously with high accuracy and optimized performance.',
-    image: realTimeObjectDetectionImage,
-    git: 'https://github.com/aziz16abdellaoui/Real-Time-Object-Detection-with-OpenCV-and-SSD-MobileNet',
-    technologies: ['Python', 'OpenCV', 'TensorFlow', 'SSD MobileNet', 'NumPy'],
+    title: 'Predictive Analytics Dashboard',
+    description: 'A comprehensive machine learning dashboard for predictive analytics and data visualization. Implements various ML algorithms for forecasting and pattern recognition across different datasets.',
+    image: portfolioImage,
+    git: 'https://github.com/aziz16abdellaoui/ml-predictive-dashboard',
+    technologies: ['Python', 'Streamlit', 'Plotly', 'Scikit-learn', 'Pandas'],
     features: [
-      'Real-time object detection and classification',
-      'Multi-object tracking capabilities',
-      'Optimized for various hardware configurations',
-      'Customizable detection confidence thresholds',
-      'Export detection results and analytics'
+      'Interactive data visualization and exploration',
+      'Multiple ML algorithm implementations',
+      'Real-time prediction capabilities',
+      'Automated model selection and tuning',
+      'Export reports and prediction results'
     ]
   },
 ];
