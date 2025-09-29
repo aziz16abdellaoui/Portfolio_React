@@ -1,19 +1,27 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, memo } from 'react';
 import { name } from '../constants';
 import Footer from './Footer';
 
-const Home = () => {
+const Home = memo(() => {
   const ref = useRef(0);
+  const intervalRef = useRef(null);
   const [text, setText] = useState('');
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    intervalRef.current = setInterval(() => {
       if (ref.current < name.length) {
         ref.current++;
         setText((prevText) => prevText + name[ref.current - 1]);
+      } else {
+        clearInterval(intervalRef.current);
       }
     }, 500);
-    return () => clearInterval(interval);
+    
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
   }, []);
 
   return (
@@ -59,6 +67,6 @@ const Home = () => {
       <Footer/>
     </div>
   );
-}
+});
 
 export default Home;

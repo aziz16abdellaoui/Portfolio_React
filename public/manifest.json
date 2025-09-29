@@ -1,25 +1,22 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Aziz Portfolio",
+  "name": "Mohamed Aziz Abdellaoui - Portfolio",
+  "description": "Full Stack Developer & Backend Specialist Portfolio",
   "icons": [
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "https://i.pinimg.com/736x/0f/8b/28/0f8b2870896edcde8f6149fe2733faaf.jpg",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "src": "logo192.png",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512"
+      "src": "https://logopond.com/logos/b4f4918b027ac2801e051ef9f44b44c9.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#84a738",
+  "background_color": "#000000",
+  "orientation": "portrait-primary"
 }

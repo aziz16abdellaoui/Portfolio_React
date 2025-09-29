@@ -77,6 +77,8 @@
 	background: rgba(255, 255, 255, 0.2);
 	animation: animate 25s linear infinite;
 	bottom: -150px;
+	will-change: transform, opacity;
+	backface-visibility: hidden;
 }
 
 .circles li:nth-child(1) {
@@ -156,13 +158,13 @@
 
 @keyframes animate {
 	0% {
-		transform: translateY(0) rotate(0deg);
+		transform: translateY(0) rotate(0deg) translateZ(0);
 		opacity: 1;
 		border-radius: 0;
 	}
 
 	100% {
-		transform: translateY(-1000px) rotate(720deg);
+		transform: translateY(-1000px) rotate(720deg) translateZ(0);
 		opacity: 0;
 		border-radius: 50%;
 	}
