@@ -142,7 +142,7 @@ const Home = memo(() => {
               </motion.a>
 
               <motion.a
-                href="https://drive.google.com/drive/folders/1Zuf9KL8W81RaGTqZ0VD_rljxtZYh9VlZ?usp=sharing"
+                href="/CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 sm:px-8 py-3 sm:py-4 border-2 border-gray-500 text-gray-400 rounded-full font-semibold hover:bg-gray-500 hover:text-white transition-all duration-300 flex items-center justify-center gap-2"
