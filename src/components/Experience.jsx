@@ -181,33 +181,33 @@ const Experience = () => {
 
         {/* Career Summary Stats */}
         <motion.div
-          className="mt-16 grid md:grid-cols-3 gap-8"
+          className="mt-16 grid md:grid-cols-3 gap-6 md:gap-8 px-4"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
-          <div className="text-center bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
-            <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FiBriefcase className="text-2xl text-white" />
+          <div className="text-center bg-gray-800/30 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700">
+            <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <FiBriefcase className="text-xl md:text-2xl text-white" />
             </div>
-            <div className="text-3xl font-bold text-white mb-2">{experiences.length}+</div>
-            <div className="text-gray-400">Professional Roles</div>
+            <div className="text-2xl md:text-3xl font-bold text-white mb-2">2</div>
+            <div className="text-sm md:text-base text-gray-400">Internships</div>
           </div>
 
-          <div className="text-center bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
-            <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FiTrendingUp className="text-2xl text-white" />
+          <div className="text-center bg-gray-800/30 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700">
+            <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <FiTrendingUp className="text-xl md:text-2xl text-white" />
             </div>
-            <div className="text-3xl font-bold text-white mb-2">2+</div>
-            <div className="text-gray-400">Years Experience</div>
+            <div className="text-2xl md:text-3xl font-bold text-white mb-2">3+</div>
+            <div className="text-sm md:text-base text-gray-400">Months Experience</div>
           </div>
 
-          <div className="text-center bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
-            <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FiAward className="text-2xl text-white" />
+          <div className="text-center bg-gray-800/30 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gray-700">
+            <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <FiAward className="text-xl md:text-2xl text-white" />
             </div>
-            <div className="text-3xl font-bold text-white mb-2">15+</div>
-            <div className="text-gray-400">Skills Acquired</div>
+            <div className="text-2xl md:text-3xl font-bold text-white mb-2">15+</div>
+            <div className="text-sm md:text-base text-gray-400">Skills Acquired</div>
           </div>
         </motion.div>
       </div>

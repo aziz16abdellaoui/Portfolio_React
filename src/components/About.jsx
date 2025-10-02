@@ -145,24 +145,24 @@ const About = () => {
 
             {/* Stats */}
             <motion.div
-              className="grid grid-cols-3 gap-6"
+              className="grid grid-cols-3 gap-4 md:gap-6"
               variants={containerVariants}
               initial="hidden"
               animate="visible"
             >
-              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
-                <div className="text-3xl font-bold text-blue-400 mb-2">5+</div>
-                <div className="text-gray-400">Projects</div>
+              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-gray-700">
+                <div className="text-2xl md:text-3xl font-bold text-blue-400 mb-1 md:mb-2">5+</div>
+                <div className="text-xs md:text-base text-gray-400">Projects</div>
               </motion.div>
               
-              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
-                <div className="text-3xl font-bold text-green-400 mb-2">3+</div>
-                <div className="text-gray-400">Internships</div>
+              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-gray-700">
+                <div className="text-2xl md:text-3xl font-bold text-green-400 mb-1 md:mb-2">2</div>
+                <div className="text-xs md:text-base text-gray-400">Internships</div>
               </motion.div>
               
-              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-6 border border-gray-700">
-                <div className="text-3xl font-bold text-purple-400 mb-2">10+</div>
-                <div className="text-gray-400">Technologies</div>
+              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-gray-700">
+                <div className="text-2xl md:text-3xl font-bold text-purple-400 mb-1 md:mb-2">15+</div>
+                <div className="text-xs md:text-base text-gray-400">Skills</div>
               </motion.div>
             </motion.div>
           </motion.div>
