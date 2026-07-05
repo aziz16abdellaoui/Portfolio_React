@@ -1,7 +1,7 @@
 
 # Mohamed Aziz Abdellaoui - Portfolio
 
-A modern, responsive portfolio website built with React, showcasing my work as a Full Stack Developer and Backend Specialist.
+A modern, responsive portfolio website built with React, showcasing my work as a Junior Cybersecurity Analyst specializing in Security Automation & AI.
 
 ## 🚀 Features
 
@@ -28,13 +28,31 @@ A modern, responsive portfolio website built with React, showcasing my work as a
 ### Local Development
 
 ```bash
-git clone https://github.com/aziz16abdellaoui/portfolio.git
-cd portfolio
+git clone https://github.com/aziz16abdellaoui/Portfolio_React.git
+cd Portfolio_React
 npm install
+cp .env.example .env.local   # fill in your EmailJS values, see "Environment variables" below
 npm start
 ```
 
 The app will be available at http://localhost:3000
+
+### Environment variables
+
+The contact form uses [EmailJS](https://www.emailjs.com/). Its service/template/public key are **not** hardcoded in
+source — they're read from build-time env vars:
+
+```
+REACT_APP_EMAILJS_SERVICE_ID=
+REACT_APP_EMAILJS_TEMPLATE_ID=
+REACT_APP_EMAILJS_PUBLIC_KEY=
+```
+
+Copy `.env.example` to `.env.local` (gitignored, never committed) and fill in the real values from your
+[EmailJS dashboard](https://dashboard.emailjs.com/admin). For production:
+- **Heroku**: set the same three variables with `heroku config:set REACT_APP_EMAILJS_SERVICE_ID=... --app <app-name>` (repeat for the other two) — Heroku rebuilds from source on every deploy and needs them at build time.
+- **GitHub Actions**: add the same three as repository secrets (Settings → Secrets and variables → Actions) so the CI build step can compile successfully.
+- In the EmailJS dashboard, restrict the public key to your production domain(s) to prevent abuse from the exposed client-side key.
 
 ### Production Build
 
@@ -96,8 +114,46 @@ chmod +x deploy-heroku.sh
 
 ### Heroku Configuration Files
 - `Procfile` - Defines how to run the app
-- `.env.production` - Production environment variables
+- `.env.production` - Production build flags (non-secret: `GENERATE_SOURCEMAP`, `CI`)
 - `package.json` - Contains heroku-postbuild script
+
+## 🔒 Security
+
+- **Content Security Policy & security headers**: `public/serve.json` (copied to `build/serve.json` by the CRA
+  build, and read automatically by the `serve` package used in `Procfile`) sets CSP, `X-Frame-Options`,
+  `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and HSTS on every response. Verify locally with
+  `npm run build && npm run serve` then `curl -I http://localhost:3000`.
+- **No hardcoded secrets**: EmailJS IDs are read from `REACT_APP_EMAILJS_*` env vars (see "Environment variables"
+  above), not committed to source.
+- **No third-party hotlinked assets**: favicon, app icons, and OG images are served from `public/`, not external
+  image hosts.
+- **Dependency scanning**: `npm audit` runs in CI on every push/PR (fails the build on a **critical** severity
+  finding). As of this pass, `npm audit fix` brought the project from 58 vulnerabilities (1 critical, 31 high) down
+  to 29 (0 critical, 13 high) — remaining findings are all inside `react-scripts`' dev-only build toolchain
+  (`webpack-dev-server`, `ws`) and are never shipped to the production bundle. Fully resolving them requires either
+  `npm audit fix --force` (downgrades `react-scripts` to a broken pre-release) or migrating off Create React App
+  (e.g. to Vite) — out of scope for this pass; tracked as a known, accepted risk.
+- **CodeQL**: static analysis runs in CI on every push/PR via `.github/workflows/ci.yml`.
+
+## 🔁 CI/CD
+
+Two GitHub Actions workflows live in `.github/workflows/`:
+- **`ci.yml`** — on every push and pull request: install, lint, build, `npm audit --audit-level=critical`, and a
+  CodeQL scan.
+- **`deploy.yml`** — on push to `main`: re-runs the same checks, then deploys to Heroku via
+  [`akhileshns/heroku-deploy`](https://github.com/akhileshns/heroku-deploy).
+
+**Required GitHub repo secrets** (Settings → Secrets and variables → Actions):
+| Secret | Purpose |
+|---|---|
+| `HEROKU_API_KEY` | From `heroku authorizations:create` or your Heroku account settings |
+| `HEROKU_APP_NAME` | `aziz-portfolio-2024` |
+| `HEROKU_EMAIL` | The email tied to your Heroku account |
+| `REACT_APP_EMAILJS_SERVICE_ID` / `_TEMPLATE_ID` / `_PUBLIC_KEY` | Same values as your local `.env.local` — needed so the CI build step compiles |
+
+These secrets must be added manually in the GitHub repo settings; they can't be set from code. Once added, every
+push to `main` that passes lint/build/audit/CodeQL deploys automatically — manual `git push heroku main` (see
+`HEROKU_DEPLOYMENT_GUIDE.md`) is now a fallback, not the primary path.
 
 ## 📈 Performance Optimizations
 
