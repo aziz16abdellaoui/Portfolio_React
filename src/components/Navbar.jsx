@@ -3,18 +3,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiHome, FiUser, FiCode, FiBriefcase, FiMail } from 'react-icons/fi';
 import { HiCode } from 'react-icons/hi';
 
+const navItems = [
+  { id: 'home', label: 'Home', icon: <FiHome className="text-lg" /> },
+  { id: 'about', label: 'About', icon: <FiUser className="text-lg" /> },
+  { id: 'projects', label: 'Projects', icon: <FiCode className="text-lg" /> },
+  { id: 'experience', label: 'Experience', icon: <FiBriefcase className="text-lg" /> },
+  { id: 'contact', label: 'Contact', icon: <FiMail className="text-lg" /> },
+];
+
 const Navbar = () => {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
-
-  const navItems = [
-    { id: 'home', label: 'Home', icon: <FiHome className="text-lg" /> },
-    { id: 'about', label: 'About', icon: <FiUser className="text-lg" /> },
-    { id: 'projects', label: 'Projects', icon: <FiCode className="text-lg" /> },
-    { id: 'experience', label: 'Experience', icon: <FiBriefcase className="text-lg" /> },
-    { id: 'contact', label: 'Contact', icon: <FiMail className="text-lg" /> },
-  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -107,7 +107,7 @@ const Navbar = () => {
               </div>
               <div className="hidden sm:block">
                 <h1 className="text-xl font-bold text-white">Mohamed Aziz</h1>
-                <p className="text-xs text-gray-400">Full Stack Developer</p>
+                <p className="text-xs text-gray-400">Cybersecurity Analyst</p>
               </div>
             </motion.div>
 
