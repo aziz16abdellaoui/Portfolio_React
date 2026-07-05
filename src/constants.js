@@ -8,132 +8,175 @@ import realTimeObjectDetectionImage from './assets/real-time-object-detection.pn
 import nategImage from './assets/nateg.png';
 import sndpImage from './assets/sndp.png';
 
-export const services = [
-    {
-        title: "Technology Enthusiast",
-        icon: 'https://csgeeek.github.io/web.png',
-    },
-    {
-        title: "AI & machin learning ",
-        icon: 'https://csgeeek.github.io/web.png',
-    },
-    {
-        title: "Graphic Designer",
-        icon: 'https://csgeeek.github.io/web.png',
-    },
-];
-
 export const name = 'Mohamed Aziz Abdellaoui';
 
 // Professional Summary
 export const summary = {
-    title: 'Full Stack Developer & Backend Specialist',
-    description: 'Passionate full-stack developer with expertise in building scalable backend systems and modern web applications. I love learning new technologies and creating optimized solutions that make a real impact.',
-    location: 'Tunisia',
+    title: 'Junior Cybersecurity Analyst | Security Automation & AI',
+    description: 'Recent Information Technology graduate from ENET’Com targeting junior Cybersecurity Analyst, SOC Analyst, and Security Automation roles. I build vulnerability scanning platforms, SOC-style monitoring dashboards, and automated security workflows, combining practical Python/Linux/networking skills with a SOC-ready, automation-first mindset.',
+    location: 'Ariana, Tunisia',
     email: 'azizabdellewi@gmail.com',
-    phone: '+216 XX XXX XXX', // Add your phone number
+    phone: '+216 52 881 966',
     linkedin: 'https://www.linkedin.com/in/abdellaoui-mouhamed-aziz/',
     github: 'https://github.com/aziz16abdellaoui',
     twitter: 'https://x.com/azizAbdellaou20'
 };
 
-// Skills & Technologies
+// Skills & Technologies (aligned with current CV)
 export const skills = {
-    programming: ['Python', 'JavaScript', 'C#', 'Java', 'TypeScript'],
-    frontend: ['React', 'HTML5', 'CSS3', 'TailwindCSS', 'Bootstrap', 'Framer Motion'],
-    backend: ['Node.js', 'Express.js', 'Django', 'Flask', '.NET'],
-    databases: ['MongoDB', 'MySQL', 'PostgreSQL', 'SQLite'],
-    tools: ['Git', 'Docker', 'Heroku', 'AWS', 'VS Code', 'Jupyter'],
-    design: ['Figma', 'Adobe Photoshop', 'UI/UX Design'],
-    cybersecurity: ['Penetration Testing', 'Network Security', 'Ethical Hacking', 'Vulnerability Assessment'],
-    machinelearning: ['TensorFlow', 'Scikit-learn', 'OpenCV', 'NLP', 'Data Analysis', 'Pandas'],
-    other: ['REST APIs', 'GraphQL', 'Machine Learning', 'Cybersecurity', 'Data Science']
+    development: ['Python (Flask)', 'JavaScript (React.js)', 'Java', 'PHP', 'RESTful APIs'],
+    security: ['Vulnerability Assessment', 'Penetration Testing', 'Web Application Security', 'SOC Monitoring', 'IDS Alerting (Snort/Suricata)', 'CVSS Scoring', 'Incident Response Support', 'Risk Assessment'],
+    dataAndBI: ['SQL', 'MySQL', 'Power BI', 'Data Visualization', 'Data Cleaning', 'Web Scraping'],
+    cloudAndTools: ['Azure', 'AWS (S3, VPC, CloudFront)', 'Kali Linux', 'Nmap', 'Burp Suite', 'Wireshark', 'Metasploit', 'Nikto', 'Git', 'Linux', 'VS Code', 'Postman']
 };
 
 // Education
 export const education = [
     {
-        institution: 'Your University Name', // Update with your actual university
-        degree: 'Your Degree', // Update with your actual degree
-        field: 'Computer Science / Software Engineering', // Update with your field
-        duration: '2020 - 2024', // Update with your actual dates
-        description: 'Specialized in software development, algorithms, and system design.',
+        institution: 'National School of Electronics and Telecommunications of Sfax (ENET’Com)',
+        degree: 'Bachelor’s Degree in Information Technology',
+        field: 'Information Technology',
+        duration: '2022 - 2026',
+        description: 'Graduated. Focused on cybersecurity, security automation, and IT fundamentals.',
         achievements: [
-            'Relevant coursework in data structures, algorithms, and software engineering',
-            'Participated in coding competitions and hackathons',
-            'Developed multiple academic projects using various technologies'
+            'President, ARSII Club (Jan 2026 - May 2026)',
+            'IEEEXtreme 18.0: 1st place, IEEE ENET’Com',
+            'Reply Challenge: Rank 155',
         ]
     }
 ];
 
-// Enhanced Experience with more details
+// Enhanced Experience with more details (matches CV exactly, most recent first)
 export const experiences = [
     {
-        company: 'Defensy Lab',
-        role: 'Red Team Intern',
-        duration: 'Sep 2025 - Present',
-        type: 'Cybersecurity Internship',
-        logo: sndpImage, // We'll update this with actual logo later
+        company: 'Amaris Consulting',
+        role: 'End of Studies Intern (PFE) – Security Automation & Data Monitoring',
+        duration: 'Feb 2026 - Jun 2026',
+        type: 'End of Studies Internship',
+        logo: sndpImage,
         points: [
-            'Conducted penetration testing and vulnerability assessments on web applications and networks',
-            'Performed red team exercises to simulate real-world cyberattacks and identify security weaknesses',
-            'Developed custom exploit payloads and attack scenarios using various security tools',
-            'Collaborated with blue team to improve defensive security measures and incident response',
-            'Documented security findings and provided detailed remediation recommendations',
-            'Gained hands-on experience with tools like Metasploit, Burp Suite, Nmap, and Kali Linux'
+            'Automated intervention-security workflows using Python data collection and web scraping pipelines, reducing manual monitoring effort across the end-to-end PFE platform',
+            'Engineered SOC-style dashboards using KPI tracking and cyber monitoring views, improving visibility across 3 operational areas: data collection, alerting, and reporting',
+            'Integrated secure API handling, role-based access control, and data integrity checks across automation components, hardening 3 core security controls',
+            'Applied Agile Scrum methodology across sprint planning, daily standups, and iterative delivery cycles for the PFE platform'
         ],
-        skills: ['Penetration Testing', 'Vulnerability Assessment', 'Ethical Hacking', 'Security Tools', 'Network Security', 'Web Application Security'],
-        url: 'https://defensylab.com/', // Update with actual URL if different
+        skills: ['Python', 'Flask', 'Power BI', 'SQL', 'REST APIs', 'Git', 'Agile Scrum'],
     },
     {
-        company: 'North American Tunisian Engineers Group (NATEG)',
-        role: 'Vice-President',
-        duration: 'Jan 2023 - Jan 2024',
-        type: 'Leadership Role',
-        logo: nategImage,
+        company: 'Defensy',
+        role: 'Security Intern',
+        duration: 'Jul 2025',
+        type: 'Cybersecurity Internship',
+        logo: sndpImage,
         points: [
-            'Led strategic initiatives and coordinated engineering projects across North America and Tunisia',
-            'Managed cross-functional teams and facilitated knowledge sharing between international engineers',
-            'Organized technical workshops and networking events for 500+ members',
-            'Developed partnerships with industry leaders and academic institutions',
-            'Improved organizational efficiency through digital transformation initiatives'
+            'Developed a Python/Flask vulnerability detection platform with 10+ scanning modules, expanding automated assessment coverage for web security checks',
+            'Scanned 25+ subdomains using automated reconnaissance and vulnerability testing methods, producing prioritized remediation reports for discovered risks',
+            'Triaged findings with CVSS scoring and IDS alert hooks, improving risk classification across 3 areas: exploitability, severity, and remediation priority'
         ],
-        skills: ['Leadership', 'Project Management', 'Strategic Planning', 'Cross-cultural Communication'],
-        url: 'https://www.linkedin.com/company/north-american-tunisian-engineers-group-nateg/about/',
+        skills: ['Python', 'Flask', 'Nmap', 'Nikto', 'Burp Suite', 'Snort/Suricata', 'CVSS', 'Kali Linux', 'Git'],
     },
     {
         company: 'AGIL TUNISIE',
-        role: 'Payment Systems Developer',
-        duration: 'Jul 2023 - Jul 2023',
+        role: 'Intern – Payment Systems Infrastructure',
+        duration: 'Jul 2023',
         type: 'Internship',
         logo: sndpImage,
         points: [
-            'Developed and maintained payment processing systems using C# and .NET framework',
-            'Implemented secure transaction protocols and fraud detection mechanisms',
-            'Collaborated with senior developers to optimize payment gateway performance',
-            'Conducted testing and debugging of financial applications',
-            'Gained hands-on experience with banking APIs and payment card industry standards'
+            'Monitored payment-system infrastructure using network security observation practices, supporting secure operations for a critical business environment',
+            'Supported deployment and verification of secure IT infrastructure controls, strengthening availability and security awareness across payment workflows'
         ],
-        skills: ['C#', '.NET', 'Payment Systems', 'Security', 'API Development'],
+        skills: ['Network Security', 'IT Infrastructure', 'Payment Systems', 'Linux', 'Monitoring', 'Documentation'],
         url: 'https://www.linkedin.com/company/agil-tunisie/about/',
     },
 ];
 
-// Certifications & Achievements
-export const achievements = [
+// Associative activities & competitions (kept separate from professional experience)
+export const activities = [
     {
-        title: 'React Development Certificate',
-        issuer: 'Your Certification Body',
-        date: '2024',
-        description: 'Advanced React development including hooks, context, and performance optimization'
+        role: 'President',
+        organization: 'ARSII Club, ENET’Com',
+        duration: 'Jan 2026 - May 2026',
+        logo: nategImage,
     },
     {
-        title: 'Machine Learning Fundamentals',
-        issuer: 'Your Certification Body', 
-        date: '2023',
-        description: 'Completed comprehensive course on ML algorithms and implementation'
-    }
-    // Add more certifications as needed
+        role: 'Vice President',
+        organization: 'North American Tunisian Engineers Group (NATEG)',
+        duration: 'Jan 2023 - Jan 2024',
+        logo: nategImage,
+        url: 'https://www.linkedin.com/company/north-american-tunisian-engineers-group-nateg/about/',
+    },
+    {
+        role: 'Football Captain',
+        organization: 'ENET’Com',
+        duration: '2023 - 2025',
+        logo: nategImage,
+    },
+];
+
+export const competitions = [
+    'IEEEXtreme 18.0 — 1st place, IEEE ENET’Com',
+    'Reply Challenge — Rank 155',
+    'We-Spice — 2nd place',
+    'Duathlon — 1st place',
+];
+
+// Certifications & Achievements (from CV)
+export const achievements = [
+    {
+        title: 'Check Point Endpoint Security',
+        issuer: 'Cisco',
+        date: 'Apr 2026',
+    },
+    {
+        title: 'OPSWAT ICIP',
+        issuer: 'OPSWAT',
+        date: 'Apr 2026',
+    },
+    {
+        title: 'Network Defense',
+        issuer: 'Cisco',
+        date: 'Jan 2026',
+    },
+    {
+        title: 'Ethical Hacker',
+        issuer: 'Cisco',
+        date: 'Aug 2025',
+    },
+    {
+        title: 'Introduction to Cybersecurity',
+        issuer: 'Cisco',
+        date: 'Aug 2025',
+    },
+    {
+        title: 'CCNA Intro',
+        issuer: 'Cisco',
+        date: 'May 2025',
+    },
+    {
+        title: 'Cybersecurity Fundamentals',
+        issuer: 'Coursera',
+        date: 'Nov 2025',
+    },
+    {
+        title: 'AWS VPC',
+        issuer: 'Coursera',
+        date: 'Apr 2025',
+    },
+    {
+        title: 'AWS CloudFront',
+        issuer: 'Coursera',
+        date: 'Apr 2025',
+    },
+    {
+        title: 'NVIDIA Disaster Risk Monitoring',
+        issuer: 'NVIDIA',
+        date: 'Jan 2026',
+    },
+    {
+        title: 'Generative AI with Diffusion Models',
+        issuer: 'NVIDIA',
+        date: 'Apr 2024',
+    },
 ];
 
 export const projects = [
@@ -210,6 +253,6 @@ export const projects = [
   },
 ];
 
-export const EMAIL_JS_SERVICE_ID = 'service_90wb9t5';
-export const EMAIL_JS_TEMPLATE_ID = 'template_8l87rew';
-export const EMAIL_JS_PUBLIC_KEY = 'pHPjc9RGGkF66r86N';
+export const EMAIL_JS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+export const EMAIL_JS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+export const EMAIL_JS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;

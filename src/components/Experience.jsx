@@ -162,8 +162,8 @@ const Experience = () => {
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8"></div>
           <p className="text-gray-400 text-lg max-w-3xl mx-auto">
-            My professional journey through various roles, from cybersecurity to leadership, 
-            building expertise and making meaningful contributions along the way.
+            My professional journey across security automation, vulnerability assessment, SOC monitoring, and IT
+            infrastructure, built through hands-on internships and measurable security outcomes.
           </p>
         </motion.div>
 
@@ -190,7 +190,7 @@ const Experience = () => {
             <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
               <FiBriefcase className="text-xl md:text-2xl text-white" />
             </div>
-            <div className="text-2xl md:text-3xl font-bold text-white mb-2">2</div>
+            <div className="text-2xl md:text-3xl font-bold text-white mb-2">3</div>
             <div className="text-sm md:text-base text-gray-400">Internships</div>
           </div>
 
@@ -198,7 +198,7 @@ const Experience = () => {
             <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
               <FiTrendingUp className="text-xl md:text-2xl text-white" />
             </div>
-            <div className="text-2xl md:text-3xl font-bold text-white mb-2">3+</div>
+            <div className="text-2xl md:text-3xl font-bold text-white mb-2">7+</div>
             <div className="text-sm md:text-base text-gray-400">Months Experience</div>
           </div>
 
@@ -206,7 +206,7 @@ const Experience = () => {
             <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
               <FiAward className="text-xl md:text-2xl text-white" />
             </div>
-            <div className="text-2xl md:text-3xl font-bold text-white mb-2">15+</div>
+            <div className="text-2xl md:text-3xl font-bold text-white mb-2">25+</div>
             <div className="text-sm md:text-base text-gray-400">Skills Acquired</div>
           </div>
         </motion.div>

@@ -8,27 +8,27 @@ import profileImage from '../assets/1751722052130.png';
 const About = () => {
   const skillCategories = [
     {
-      title: 'Frontend Development',
+      title: 'Development',
       icon: <FiCode className="text-2xl" />,
-      skills: skills.frontend,
+      skills: skills.development,
       color: 'from-blue-500 to-cyan-500'
-    },
-    {
-      title: 'Backend Development',
-      icon: <FiServer className="text-2xl" />,
-      skills: skills.backend,
-      color: 'from-green-500 to-emerald-500'
     },
     {
       title: 'Cybersecurity',
       icon: <FiShield className="text-2xl" />,
-      skills: ['Penetration Testing', 'Vulnerability Assessment', 'Red Team Operations', 'Security Analysis'],
+      skills: skills.security,
       color: 'from-red-500 to-pink-500'
     },
     {
-      title: 'Databases & Tools',
+      title: 'Data & Automation',
+      icon: <FiServer className="text-2xl" />,
+      skills: skills.dataAndBI,
+      color: 'from-green-500 to-emerald-500'
+    },
+    {
+      title: 'Cloud & Security Tools',
       icon: <FiDatabase className="text-2xl" />,
-      skills: [...skills.databases, ...skills.tools],
+      skills: skills.cloudAndTools,
       color: 'from-purple-500 to-indigo-500'
     }
   ];
@@ -108,14 +108,15 @@ const About = () => {
               </div>
               
               <p className="text-gray-300 text-lg leading-relaxed mb-6">
-                I'm a passionate {summary.title} with a strong focus on cybersecurity and full-stack development. 
-                Currently working as a Red Team Intern at Defensy Lab, I combine my love for coding with security expertise 
-                to build robust, secure applications.
+                I am a recent Information Technology graduate from ENET'Com focused on junior Cybersecurity Analyst,
+                SOC Analyst, IT Security, and Security Automation roles. I recently completed an End of Studies
+                Internship in Security Automation and Data Monitoring at Amaris Consulting.
               </p>
-              
+
               <p className="text-gray-300 text-lg leading-relaxed mb-6">
-                {summary.description} My recent experience in red team operations has given me unique insights 
-                into security vulnerabilities and how to build more secure systems from the ground up.
+                My recent work includes building a 10+ module vulnerability scanning platform, running 25+ subdomain
+                assessments, and engineering SOC-style dashboards with IDS alerting, secure API handling, and
+                CVSS-based remediation prioritization.
               </p>
 
               <div className="flex gap-4">
@@ -156,12 +157,12 @@ const About = () => {
               </motion.div>
               
               <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-gray-700">
-                <div className="text-2xl md:text-3xl font-bold text-green-400 mb-1 md:mb-2">2</div>
+                <div className="text-2xl md:text-3xl font-bold text-green-400 mb-1 md:mb-2">3</div>
                 <div className="text-xs md:text-base text-gray-400">Internships</div>
               </motion.div>
-              
+
               <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-gray-700">
-                <div className="text-2xl md:text-3xl font-bold text-purple-400 mb-1 md:mb-2">15+</div>
+                <div className="text-2xl md:text-3xl font-bold text-purple-400 mb-1 md:mb-2">25+</div>
                 <div className="text-xs md:text-base text-gray-400">Skills</div>
               </motion.div>
             </motion.div>
@@ -227,25 +228,25 @@ const About = () => {
           
           <div className="grid md:grid-cols-3 gap-8">
             <motion.div
-              className="bg-gradient-to-br from-blue-900/50 to-blue-800/30 backdrop-blur-sm rounded-2xl p-8 border border-blue-500/30 hover:border-blue-400/50 transition-all duration-300"
-              whileHover={{ scale: 1.05, rotateY: 5 }}
-            >
-              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                <FiCode className="text-3xl text-white" />
-              </div>
-              <h4 className="text-xl font-bold text-white mb-4">Full Stack Development</h4>
-              <p className="text-gray-300">Building modern, scalable web applications with cutting-edge technologies and best practices.</p>
-            </motion.div>
-
-            <motion.div
               className="bg-gradient-to-br from-red-900/50 to-red-800/30 backdrop-blur-sm rounded-2xl p-8 border border-red-500/30 hover:border-red-400/50 transition-all duration-300"
-              whileHover={{ scale: 1.05, rotateY: -5 }}
+              whileHover={{ scale: 1.05, rotateY: 5 }}
             >
               <div className="w-16 h-16 bg-gradient-to-r from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6">
                 <FiShield className="text-3xl text-white" />
               </div>
-              <h4 className="text-xl font-bold text-white mb-4">Cybersecurity</h4>
-              <p className="text-gray-300">Red team operations, penetration testing, and vulnerability assessment to secure digital assets.</p>
+              <h4 className="text-xl font-bold text-white mb-4">Vulnerability Assessment</h4>
+              <p className="text-gray-300">Scanning, triaging, and reporting web application and network vulnerabilities with CVSS-based prioritization.</p>
+            </motion.div>
+
+            <motion.div
+              className="bg-gradient-to-br from-blue-900/50 to-blue-800/30 backdrop-blur-sm rounded-2xl p-8 border border-blue-500/30 hover:border-blue-400/50 transition-all duration-300"
+              whileHover={{ scale: 1.05, rotateY: -5 }}
+            >
+              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <FiCode className="text-3xl text-white" />
+              </div>
+              <h4 className="text-xl font-bold text-white mb-4">Security Automation</h4>
+              <p className="text-gray-300">Python and Flask automation for data collection, secure APIs, and end-to-end monitoring pipelines.</p>
             </motion.div>
 
             <motion.div
@@ -255,8 +256,8 @@ const About = () => {
               <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
                 <FiServer className="text-3xl text-white" />
               </div>
-              <h4 className="text-xl font-bold text-white mb-4">Backend Systems</h4>
-              <p className="text-gray-300">Designing and implementing robust, secure backend architectures that scale efficiently.</p>
+              <h4 className="text-xl font-bold text-white mb-4">SOC & Monitoring</h4>
+              <p className="text-gray-300">SOC-style dashboards, KPI tracking, and IDS alerting for operational visibility and faster response.</p>
             </motion.div>
           </div>
         </motion.div>

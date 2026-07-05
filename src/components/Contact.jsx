@@ -5,6 +5,27 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { EMAIL_JS_SERVICE_ID, EMAIL_JS_TEMPLATE_ID, EMAIL_JS_PUBLIC_KEY } from "../constants";
 
+const MAX_NAME_LENGTH = 80;
+const MAX_MESSAGE_LENGTH = 2000;
+
+const isControlChar = (char) => {
+  const code = char.charCodeAt(0);
+  return (code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31) || code === 127;
+};
+
+const containsControlChars = (value) => [...value].some((char) => isControlChar(char));
+
+const sanitizeName = (value) => value.replace(/[^a-zA-Z\s.'-]/g, '').trim().slice(0, MAX_NAME_LENGTH);
+
+const sanitizeMessage = (value) => [...value]
+  .filter((char) => !isControlChar(char))
+  .join('')
+  .replace(/\s+/g, ' ')
+  .trim()
+  .slice(0, MAX_MESSAGE_LENGTH);
+
+const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
 const Contact = () => {
   const formRef = useRef();
   const [form, setForm] = useState({
@@ -27,14 +48,29 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
-    // Clean the form data
-    const username = form.name.trim();
-    const user_email = form.email.trim();
-    const user_message = form.message.trim();
+    const username = sanitizeName(form.name);
+    const user_email = form.email.trim().toLowerCase();
+    const user_message = sanitizeMessage(form.message);
 
     if (username === '' || user_email === '' || user_message === '') {
       setLoading(false);
       toast.error("Please fill all the fields.", {
+        position: 'bottom-right',
+      });
+      return;
+    }
+
+    if (!isValidEmail(user_email)) {
+      setLoading(false);
+      toast.error("Please enter a valid email address.", {
+        position: 'bottom-right',
+      });
+      return;
+    }
+
+    if (containsControlChars(form.name) || containsControlChars(form.message)) {
+      setLoading(false);
+      toast.error("Your input contains unsupported characters.", {
         position: 'bottom-right',
       });
       return;
@@ -67,7 +103,7 @@ const Contact = () => {
         },
         (error) => {
           setLoading(false);
-          console.error(error);
+          console.error('Contact form submission failed', error);
           toast.error("Uh, oh! Something went wrong. Please try again later.", {
             position: 'bottom-right',
           });

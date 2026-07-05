@@ -9,9 +9,10 @@ import Projects from './Projects';
 import Experience from './Experience';
 import Contact from './Contact';
 
+const roles = ['Cybersecurity Analyst', 'Security Automation Engineer', 'SOC Analyst', 'Vulnerability Assessor'];
+
 const Home = memo(() => {
   const [currentRole, setCurrentRole] = useState(0);
-  const roles = ['Full Stack Developer', 'Cybersecurity Specialist', 'Backend Engineer', 'Problem Solver'];
 
   useEffect(() => {
     const roleInterval = setInterval(() => {
@@ -59,7 +60,7 @@ const Home = memo(() => {
                 <div className="absolute inset-2 rounded-full overflow-hidden shadow-2xl">
                   <img 
                     src={profileImage}
-                    alt="Mohamed Aziz Abdellaoui - Cybersecurity Professional & Full Stack Developer"
+                    alt="Mohamed Aziz Abdellaoui - Junior Cybersecurity Analyst"
                     className="w-full h-full object-cover object-center filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
                   />
                 </div>
@@ -111,8 +112,8 @@ const Home = memo(() => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
             >
-              Passionate about building secure, scalable applications and exploring the depths of cybersecurity. 
-              I create digital experiences that matter and protect what's important.
+              Recent IT graduate passionate about vulnerability assessment, security automation, and SOC-style
+              monitoring. I build tools that find risks, track them, and help teams respond faster.
             </motion.p>
 
             <motion.div
