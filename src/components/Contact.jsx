@@ -7,6 +7,8 @@ import { EMAIL_JS_SERVICE_ID, EMAIL_JS_TEMPLATE_ID, EMAIL_JS_PUBLIC_KEY } from "
 
 const MAX_NAME_LENGTH = 80;
 const MAX_MESSAGE_LENGTH = 2000;
+const MIN_FILL_TIME_MS = 1500;
+const SUBMIT_COOLDOWN_MS = 10000;
 
 const isControlChar = (char) => {
   const code = char.charCodeAt(0);
@@ -28,11 +30,14 @@ const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 const Contact = () => {
   const formRef = useRef();
+  const formStartedAtRef = useRef(Date.now());
+  const lastSubmitAtRef = useRef(0);
   const [form, setForm] = useState({
     name: "",
     email: "",
     message: "",
   });
+  const [website, setWebsite] = useState("");
 
   const [loading, setLoading] = useState(false);
 
@@ -47,6 +52,40 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
+
+    const now = Date.now();
+
+    if (website.trim() !== "") {
+      setLoading(false);
+      toast.success("Message sent successfully!", {
+        position: 'bottom-right',
+      });
+      return;
+    }
+
+    if (now - formStartedAtRef.current < MIN_FILL_TIME_MS) {
+      setLoading(false);
+      toast.error("Please take a moment to complete the form.", {
+        position: 'bottom-right',
+      });
+      return;
+    }
+
+    if (now - lastSubmitAtRef.current < SUBMIT_COOLDOWN_MS) {
+      setLoading(false);
+      toast.error("Please wait a few seconds before sending another message.", {
+        position: 'bottom-right',
+      });
+      return;
+    }
+
+    if (!EMAIL_JS_SERVICE_ID || !EMAIL_JS_TEMPLATE_ID || !EMAIL_JS_PUBLIC_KEY) {
+      setLoading(false);
+      toast.error("Contact service is temporarily unavailable.", {
+        position: 'bottom-right',
+      });
+      return;
+    }
 
     const username = sanitizeName(form.name);
     const user_email = form.email.trim().toLowerCase();
@@ -76,6 +115,8 @@ const Contact = () => {
       return;
     }
 
+    lastSubmitAtRef.current = now;
+
     emailjs
       .send(
         EMAIL_JS_SERVICE_ID,
@@ -100,6 +141,8 @@ const Contact = () => {
             email: "",
             message: "",
           });
+          setWebsite("");
+          formStartedAtRef.current = Date.now();
         },
         (error) => {
           setLoading(false);
@@ -122,6 +165,19 @@ const Contact = () => {
             onSubmit={handleSubmit}
             className='mt-12 flex flex-col gap-8'
           >
+            <label className='flex flex-col'>
+              <span className='sr-only' aria-hidden='true'>Website</span>
+              <input
+                type='text'
+                name='website'
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                tabIndex={-1}
+                autoComplete='off'
+                className='hidden'
+                aria-hidden='true'
+              />
+            </label>
             <label className='flex flex-col'>
               <span className='font-medium mb-4'>Your Name</span>
               <input
