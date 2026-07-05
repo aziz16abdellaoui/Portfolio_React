@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { FiCode, FiShield, FiServer, FiDatabase, FiTool, FiGithub, FiLinkedin } from 'react-icons/fi';
 import { HiLightningBolt } from 'react-icons/hi';
 import { summary, skills } from '../constants';
-import profileImage from '../assets/1751722052130.png';
+import profileImage from '../assets/portrait-alt.jpg';
 
 const About = () => {
   const skillCategories = [
@@ -55,7 +55,7 @@ const About = () => {
   };
 
   return (
-    <div className="bg-gradient-to-br from-gray-900 via-black to-gray-800 py-20">
+    <div className="bg-[#0e1419] py-20">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header Section */}
         <motion.div
@@ -65,9 +65,9 @@ const About = () => {
           transition={{ duration: 0.8 }}
         >
           <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
-            About <span className="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">Me</span>
+            About <span className="bg-gradient-to-r from-teal-300 to-cyan-300 bg-clip-text text-transparent">Me</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-cyan-400 mx-auto mb-8"></div>
         </motion.div>
 
         {/* Main Content Grid */}
@@ -80,28 +80,28 @@ const About = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Professional Photo Section */}
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 text-center group">
+            <div className="bg-slate-900/60 backdrop-blur-sm rounded-2xl p-8 border border-slate-700 text-center group">
               <div className="relative w-40 h-40 mx-auto mb-6">
                 {/* Animated gradient border */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500 via-purple-600 to-blue-500 animate-pulse p-1">
-                  <div className="w-full h-full bg-gray-800 rounded-2xl"></div>
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-teal-400 via-cyan-500 to-amber-300 animate-pulse p-1">
+                  <div className="w-full h-full bg-slate-900 rounded-2xl"></div>
                 </div>
                 {/* Profile image */}
                 <div className="absolute inset-2 rounded-xl overflow-hidden shadow-xl">
                   <img 
                     src={profileImage}
                     alt="Mohamed Aziz Abdellaoui - Cybersecurity Professional"
-                    className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>
               </div>
               <h3 className="text-2xl font-bold text-white mb-2">{summary.title}</h3>
-              <p className="text-blue-400 font-semibold">Based in {summary.location}</p>
+              <p className="text-teal-300 font-semibold">Based in {summary.location}</p>
             </div>
 
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
+            <div className="bg-slate-900/60 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
               <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mr-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-teal-400 to-cyan-500 rounded-full flex items-center justify-center mr-4">
                   <HiLightningBolt className="text-2xl text-white" />
                 </div>
                 <h3 className="text-2xl font-bold text-white">Who I Am</h3>
@@ -124,7 +124,7 @@ const About = () => {
                   href={summary.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-300"
+                  className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-cyan-500 text-slate-950 rounded-lg hover:brightness-110 transition-all duration-300"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -135,7 +135,7 @@ const About = () => {
                   href={summary.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-all duration-300"
+                  className="flex items-center gap-2 px-6 py-3 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-all duration-300"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -151,18 +151,18 @@ const About = () => {
               initial="hidden"
               animate="visible"
             >
-              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-gray-700">
-                <div className="text-2xl md:text-3xl font-bold text-blue-400 mb-1 md:mb-2">5+</div>
+              <motion.div variants={itemVariants} className="text-center bg-slate-900/50 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-slate-700">
+                <div className="text-2xl md:text-3xl font-bold text-teal-300 mb-1 md:mb-2">5+</div>
                 <div className="text-xs md:text-base text-gray-400">Projects</div>
               </motion.div>
               
-              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-gray-700">
-                <div className="text-2xl md:text-3xl font-bold text-green-400 mb-1 md:mb-2">3</div>
+              <motion.div variants={itemVariants} className="text-center bg-slate-900/50 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-slate-700">
+                <div className="text-2xl md:text-3xl font-bold text-cyan-300 mb-1 md:mb-2">3</div>
                 <div className="text-xs md:text-base text-gray-400">Internships</div>
               </motion.div>
 
-              <motion.div variants={itemVariants} className="text-center bg-gray-800/30 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-gray-700">
-                <div className="text-2xl md:text-3xl font-bold text-purple-400 mb-1 md:mb-2">25+</div>
+              <motion.div variants={itemVariants} className="text-center bg-slate-900/50 backdrop-blur-sm rounded-xl p-4 md:p-6 border border-slate-700">
+                <div className="text-2xl md:text-3xl font-bold text-amber-300 mb-1 md:mb-2">25+</div>
                 <div className="text-xs md:text-base text-gray-400">Skills</div>
               </motion.div>
             </motion.div>
@@ -185,7 +185,7 @@ const About = () => {
             {skillCategories.map((category, index) => (
               <motion.div
                 key={category.title}
-                className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-gray-600 transition-all duration-300"
+                className="bg-slate-900/55 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-teal-400/40 transition-all duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
@@ -202,7 +202,7 @@ const About = () => {
                   {category.skills.map((skill, skillIndex) => (
                     <motion.span
                       key={skill}
-                      className="px-3 py-1 bg-gray-700/50 text-gray-300 rounded-full text-sm border border-gray-600 hover:border-blue-500 hover:text-blue-400 transition-all duration-300"
+                      className="px-3 py-1 bg-slate-700/50 text-gray-300 rounded-full text-sm border border-slate-600 hover:border-teal-400 hover:text-teal-300 transition-all duration-300"
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.3, delay: 0.8 + index * 0.1 + skillIndex * 0.05 }}
@@ -228,33 +228,33 @@ const About = () => {
           
           <div className="grid md:grid-cols-3 gap-8">
             <motion.div
-              className="bg-gradient-to-br from-red-900/50 to-red-800/30 backdrop-blur-sm rounded-2xl p-8 border border-red-500/30 hover:border-red-400/50 transition-all duration-300"
+              className="bg-gradient-to-br from-slate-900/80 to-[#111922] backdrop-blur-sm rounded-2xl p-8 border border-teal-400/20 hover:border-teal-300/50 transition-all duration-300"
               whileHover={{ scale: 1.05, rotateY: 5 }}
             >
               <div className="w-16 h-16 bg-gradient-to-r from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                <FiShield className="text-3xl text-white" />
+                <FiShield className="text-3xl text-slate-900" />
               </div>
               <h4 className="text-xl font-bold text-white mb-4">Vulnerability Assessment</h4>
               <p className="text-gray-300">Scanning, triaging, and reporting web application and network vulnerabilities with CVSS-based prioritization.</p>
             </motion.div>
 
             <motion.div
-              className="bg-gradient-to-br from-blue-900/50 to-blue-800/30 backdrop-blur-sm rounded-2xl p-8 border border-blue-500/30 hover:border-blue-400/50 transition-all duration-300"
+              className="bg-gradient-to-br from-slate-900/80 to-[#111922] backdrop-blur-sm rounded-2xl p-8 border border-cyan-400/20 hover:border-cyan-300/50 transition-all duration-300"
               whileHover={{ scale: 1.05, rotateY: -5 }}
             >
               <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                <FiCode className="text-3xl text-white" />
+                <FiCode className="text-3xl text-slate-900" />
               </div>
               <h4 className="text-xl font-bold text-white mb-4">Security Automation</h4>
               <p className="text-gray-300">Python and Flask automation for data collection, secure APIs, and end-to-end monitoring pipelines.</p>
             </motion.div>
 
             <motion.div
-              className="bg-gradient-to-br from-green-900/50 to-green-800/30 backdrop-blur-sm rounded-2xl p-8 border border-green-500/30 hover:border-green-400/50 transition-all duration-300"
+              className="bg-gradient-to-br from-slate-900/80 to-[#111922] backdrop-blur-sm rounded-2xl p-8 border border-amber-400/20 hover:border-amber-300/50 transition-all duration-300"
               whileHover={{ scale: 1.05, rotateY: 5 }}
             >
               <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                <FiServer className="text-3xl text-white" />
+                <FiServer className="text-3xl text-slate-900" />
               </div>
               <h4 className="text-xl font-bold text-white mb-4">SOC & Monitoring</h4>
               <p className="text-gray-300">SOC-style dashboards, KPI tracking, and IDS alerting for operational visibility and faster response.</p>

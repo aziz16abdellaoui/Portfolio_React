@@ -91,7 +91,7 @@ const Navbar = () => {
         animate="visible"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled 
-            ? 'bg-gray-900/95 backdrop-blur-md border-b border-gray-700/50 py-2' 
+            ? 'bg-[#0c1117]/95 backdrop-blur-md border-b border-slate-700/60 py-2' 
             : 'bg-transparent py-4'
         }`}
       >
@@ -102,25 +102,25 @@ const Navbar = () => {
               className="flex items-center gap-3"
               whileHover={{ scale: 1.05 }}
             >
-              <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-r from-teal-400 to-cyan-500 rounded-lg flex items-center justify-center text-slate-900">
                 <HiCode className="text-white text-xl" />
               </div>
               <div className="hidden sm:block">
                 <h1 className="text-xl font-bold text-white">Mohamed Aziz</h1>
-                <p className="text-xs text-gray-400">Cybersecurity Analyst</p>
+                <p className="text-xs text-slate-400">Cybersecurity Analyst</p>
               </div>
             </motion.div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1 bg-gray-800/50 backdrop-blur-sm rounded-full p-2 border border-gray-700/50">
+            <div className="hidden md:flex items-center gap-1 bg-slate-900/65 backdrop-blur-sm rounded-full p-2 border border-slate-700/50">
               {navItems.map((item) => (
                 <motion.button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                     activeSection === item.id
-                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                      : 'text-gray-300 hover:text-white hover:bg-gray-700/50'
+                      ? 'bg-gradient-to-r from-teal-400 to-cyan-500 text-slate-950 shadow-lg'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-700/40'
                   }`}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -134,7 +134,7 @@ const Navbar = () => {
             {/* Mobile Menu Button */}
             <motion.button
               onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-3 bg-gray-800/50 backdrop-blur-sm rounded-full border border-gray-700/50 text-white hover:bg-gray-700/50 transition-all duration-300"
+              className="md:hidden p-3 bg-slate-900/60 backdrop-blur-sm rounded-full border border-slate-700/50 text-white hover:bg-slate-700/50 transition-all duration-300"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -163,7 +163,7 @@ const Navbar = () => {
               initial="hidden"
               animate="visible"
               exit="hidden"
-              className="fixed top-0 right-0 bottom-0 z-50 w-80 bg-gray-900/95 backdrop-blur-md border-l border-gray-700/50 md:hidden"
+              className="fixed top-0 right-0 bottom-0 z-50 w-80 bg-[#0c1117]/95 backdrop-blur-md border-l border-slate-700/50 md:hidden"
             >
               <div className="p-6 pt-20">
                 <motion.div className="space-y-4">
@@ -174,8 +174,8 @@ const Navbar = () => {
                       onClick={() => scrollToSection(item.id)}
                       className={`w-full flex items-center gap-4 px-6 py-4 rounded-xl text-left font-medium transition-all duration-300 ${
                         activeSection === item.id
-                          ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                          : 'text-gray-300 hover:text-white hover:bg-gray-800/50'
+                          ? 'bg-gradient-to-r from-teal-400 to-cyan-500 text-slate-950 shadow-lg'
+                          : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                       }`}
                       whileHover={{ scale: 1.02, x: 5 }}
                       whileTap={{ scale: 0.98 }}
@@ -192,13 +192,13 @@ const Navbar = () => {
                   className="mt-12 pt-8 border-t border-gray-700/50"
                 >
                   <div className="text-center">
-                    <p className="text-gray-400 text-sm mb-2">Let's Connect</p>
+                    <p className="text-slate-400 text-sm mb-2">Let's Connect</p>
                     <div className="flex justify-center gap-4">
                       <motion.a
                         href="https://github.com/aziz16abdellaoui"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 bg-gray-800/50 rounded-full text-gray-400 hover:text-white transition-colors"
+                        className="p-3 bg-slate-800/50 rounded-full text-slate-400 hover:text-white transition-colors"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                       >
@@ -208,7 +208,7 @@ const Navbar = () => {
                         href="https://www.linkedin.com/in/abdellaoui-mouhamed-aziz/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3 bg-gray-800/50 rounded-full text-gray-400 hover:text-white transition-colors"
+                        className="p-3 bg-slate-800/50 rounded-full text-slate-400 hover:text-white transition-colors"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                       >

@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+	color-scheme: dark;
+}
+
+body {
+	font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background: #0b1014;
+	color: #e2e8f0;
+}
+
 .object-contain{
     transform: scale( 1.7);
     border-radius : 20px
